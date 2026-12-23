@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transaku — Catatan Keuangan</title>
+  <title>Transaku — Catatan Keuangan Usaha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,31 +13,75 @@
 
   <!-- ================= LOGIN ================= -->
   <div id="loginPage" class="login-page">
-    <div class="login-card">
-      <div class="login-logo">T</div>
-      <h1>Transaku</h1>
-      <p class="login-sub">Masuk untuk mengelola keuangan Anda</p>
+    <div class="login-shell">
 
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="username">Username</label>
-          <input type="text" id="username" class="input" placeholder="admin" required />
-        </div>
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" class="input" placeholder="••••••••" required />
-        </div>
-        <p id="loginError" class="login-error"></p>
-        <button type="submit" class="btn btn-primary btn-full">Masuk</button>
-      </form>
+      <!-- Kolom kiri: branding + ilustrasi -->
+      <div class="login-visual">
+        <div class="visual-badge">Aplikasi Keuangan Usaha</div>
+        <h2>Catat setiap transaksi usaha Anda dengan rapi.</h2>
+        <p>Kelola pemasukan, pengeluaran, dan laporan keuangan dalam satu dashboard yang sederhana.</p>
 
-      <p class="login-hint">Demo: <b>admin</b> / <b>admin123</b></p>
+        <!-- Ilustrasi SVG: transaksi usaha -->
+        <div class="visual-illustration">
+          <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi transaksi usaha">
+            <rect x="40" y="40" width="160" height="200" rx="16" fill="#ffffff" opacity="0.95"/>
+            <rect x="60" y="64" width="80" height="10" rx="5" fill="#c7d2fe"/>
+            <rect x="60" y="86" width="120" height="8" rx="4" fill="#e0e7ff"/>
+            <rect x="60" y="104" width="100" height="8" rx="4" fill="#e0e7ff"/>
+            <rect x="60" y="122" width="110" height="8" rx="4" fill="#e0e7ff"/>
+            <line x1="60" y1="150" x2="180" y2="150" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="6 6"/>
+            <rect x="60" y="168" width="60" height="10" rx="5" fill="#a5b4fc"/>
+            <rect x="140" y="166" width="40" height="14" rx="7" fill="#4f46e5"/>
+            <rect x="60" y="196" width="120" height="8" rx="4" fill="#e0e7ff"/>
+
+            <circle cx="290" cy="70" r="30" fill="#fde68a"/>
+            <circle cx="290" cy="70" r="22" fill="#fbbf24"/>
+            <text x="290" y="77" font-size="20" font-weight="800" text-anchor="middle" fill="#92400e">Rp</text>
+
+            <circle cx="345" cy="120" r="22" fill="#fde68a"/>
+            <circle cx="345" cy="120" r="16" fill="#fbbf24"/>
+            <text x="345" y="126" font-size="14" font-weight="800" text-anchor="middle" fill="#92400e">Rp</text>
+
+            <circle cx="255" cy="130" r="18" fill="#a7f3d0"/>
+            <path d="M247 130 l6 6 l12 -12" stroke="#047857" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="230" y="180" width="18" height="50" rx="6" fill="#c7d2fe"/>
+            <rect x="256" y="160" width="18" height="70" rx="6" fill="#a5b4fc"/>
+            <rect x="282" y="140" width="18" height="90" rx="6" fill="#818cf8"/>
+            <rect x="308" y="112" width="18" height="118" rx="6" fill="#4f46e5"/>
+            <path d="M236 176 L268 152 L296 130 L326 100" stroke="#4f46e5" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="326" cy="100" r="6" fill="#4f46e5"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Kolom kanan: kartu login -->
+      <div class="login-card">
+        <div class="login-logo">T</div>
+        <h1>Transaku</h1>
+        <p class="login-sub">Masuk untuk mengelola keuangan Anda</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" class="input" placeholder="admin" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" class="input" placeholder="••••••••" required />
+          </div>
+          <p id="loginError" class="login-error"></p>
+          <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+        </form>
+
+        <p class="login-hint">Demo: <b>admin</b> / <b>admin123</b></p>
+      </div>
+
     </div>
   </div>
 
-  <!-- ================= APP (setelah login) ================= -->
+  <!-- ================= APP ================= -->
   <div id="appPage" class="app hidden">
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-logo">T</div>
@@ -62,7 +106,6 @@
       <button class="btn-logout" id="logoutBtn">⏻ Logout</button>
     </aside>
 
-    <!-- Main -->
     <main class="main">
       <header class="topbar">
         <div>
@@ -72,7 +115,7 @@
         <button class="btn btn-primary" id="btnAdd">＋ Tambah Transaksi</button>
       </header>
 
-      <!-- VIEW: DASHBOARD -->
+      <!-- DASHBOARD -->
       <section id="view-dashboard" class="view active">
         <div class="cards">
           <div class="card card-balance">
@@ -99,7 +142,7 @@
         </div>
       </section>
 
-      <!-- VIEW: TRANSAKSI -->
+      <!-- TRANSAKSI -->
       <section id="view-transaksi" class="view">
         <div class="panel">
           <div class="panel-header">
@@ -117,7 +160,7 @@
         </div>
       </section>
 
-      <!-- VIEW: LAPORAN -->
+      <!-- LAPORAN -->
       <section id="view-laporan" class="view">
         <div class="panel">
           <div class="panel-header">
@@ -129,7 +172,7 @@
     </main>
   </div>
 
-  <!-- ================= MODAL TAMBAH ================= -->
+  <!-- ================= MODAL ================= -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
       <div class="modal-header">
@@ -149,7 +192,7 @@
 
         <div class="form-group">
           <label for="description">Keterangan</label>
-          <input type="text" id="description" class="input" placeholder="Contoh: Gaji bulanan" required />
+          <input type="text" id="description" class="input" placeholder="Contoh: Penjualan harian" required />
         </div>
 
         <div class="form-row">
@@ -166,10 +209,11 @@
         <div class="form-group">
           <label for="category">Kategori</label>
           <select id="category" class="input">
+            <option value="Penjualan">Penjualan</option>
             <option value="Gaji">Gaji</option>
             <option value="Makan">Makan</option>
             <option value="Transportasi">Transportasi</option>
-            <option value="Belanja">Belanja</option>
+            <option value="Belanja Stok">Belanja Stok</option>
             <option value="Hiburan">Hiburan</option>
             <option value="Lainnya">Lainnya</option>
           </select>
