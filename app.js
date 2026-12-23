@@ -144,7 +144,8 @@ seeAll.addEventListener("click", (e) => {
 
 /* ================= HITUNG TOTAL ================= */
 function getTotals() {
-  let income = 0, expense = 0;
+  let income = 0;
+  let expense = 0;
   transactions.forEach((t) => {
     if (t.type === "pemasukan") income += Number(t.amount);
     else expense += Number(t.amount);
