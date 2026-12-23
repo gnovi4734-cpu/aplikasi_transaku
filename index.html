@@ -11,10 +11,8 @@
 </head>
 <body>
 
-  <!-- ================= LOGIN ================= -->
+  <!-- LOGIN -->
   <div id="loginPage" class="login-page">
-
-    <!-- Background dekoratif: gradasi + ilustrasi full screen -->
     <div class="login-bg" aria-hidden="true">
       <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -24,15 +22,11 @@
             <stop offset="100%" stop-color="#a855f7"/>
           </linearGradient>
         </defs>
-
         <rect width="1200" height="800" fill="url(#bgGrad)"/>
-
-        <!-- lingkaran cahaya -->
         <circle cx="150" cy="120" r="260" fill="#ffffff" opacity="0.07"/>
         <circle cx="1080" cy="700" r="320" fill="#ffffff" opacity="0.06"/>
         <circle cx="980" cy="160" r="140" fill="#ffffff" opacity="0.05"/>
 
-        <!-- Struk transaksi besar (kiri bawah) -->
         <g transform="translate(90,360) rotate(-8)" opacity="0.92">
           <rect x="0" y="0" width="220" height="290" rx="20" fill="#ffffff" opacity="0.95"/>
           <rect x="30" y="30" width="110" height="12" rx="6" fill="#c7d2fe"/>
@@ -45,24 +39,20 @@
           <rect x="30" y="224" width="150" height="10" rx="5" fill="#e0e7ff"/>
         </g>
 
-        <!-- Koin Rp (kanan atas) -->
         <g opacity="0.95">
           <circle cx="980" cy="210" r="70" fill="#fde68a"/>
           <circle cx="980" cy="210" r="52" fill="#fbbf24"/>
           <text x="980" y="228" font-size="46" font-weight="800" text-anchor="middle" fill="#92400e">Rp</text>
-
           <circle cx="1090" cy="120" r="38" fill="#fde68a"/>
           <circle cx="1090" cy="120" r="28" fill="#fbbf24"/>
           <text x="1090" y="130" font-size="26" font-weight="800" text-anchor="middle" fill="#92400e">Rp</text>
         </g>
 
-        <!-- Centang hijau -->
         <g opacity="0.95">
           <circle cx="820" cy="300" r="46" fill="#a7f3d0"/>
           <path d="M796 300 l18 18 l34 -36" stroke="#047857" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
 
-        <!-- Grafik batang naik (kanan bawah) -->
         <g opacity="0.95">
           <rect x="760" y="470" width="34" height="110" rx="12" fill="#c7d2fe"/>
           <rect x="806" y="420" width="34" height="160" rx="12" fill="#a5b4fc"/>
@@ -72,7 +62,6 @@
           <circle cx="940" cy="250" r="14" fill="#4f46e5"/>
         </g>
 
-        <!-- Koin kecil tersebar -->
         <circle cx="300" cy="180" r="16" fill="#fbbf24" opacity="0.8"/>
         <circle cx="430" cy="620" r="20" fill="#a7f3d0" opacity="0.7"/>
         <circle cx="150" cy="700" r="14" fill="#ffffff" opacity="0.35"/>
@@ -80,7 +69,6 @@
       </svg>
     </div>
 
-    <!-- Kartu login di tengah -->
     <div class="login-card">
       <div class="login-logo">T</div>
       <h1>Transaku</h1>
@@ -101,10 +89,9 @@
 
       <p class="login-hint">Demo: <b>admin</b> / <b>admin123</b></p>
     </div>
-
   </div>
 
-  <!-- ================= APP ================= -->
+  <!-- APP -->
   <div id="appPage" class="app hidden">
     <aside class="sidebar">
       <div class="brand">
@@ -116,15 +103,9 @@
       </div>
 
       <nav class="nav">
-        <a href="#" class="nav-item active" data-view="dashboard">
-          <span class="nav-icon">📊</span> Dashboard
-        </a>
-        <a href="#" class="nav-item" data-view="transaksi">
-          <span class="nav-icon">🧾</span> Transaksi
-        </a>
-        <a href="#" class="nav-item" data-view="laporan">
-          <span class="nav-icon">📈</span> Laporan
-        </a>
+        <a href="#" class="nav-item active" data-view="dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="#" class="nav-item" data-view="transaksi"><span class="nav-icon">🧾</span> Transaksi</a>
+        <a href="#" class="nav-item" data-view="laporan"><span class="nav-icon">📈</span> Laporan</a>
       </nav>
 
       <button class="btn-logout" id="logoutBtn">⏻ Logout</button>
@@ -139,7 +120,6 @@
         <button class="btn btn-primary" id="btnAdd">＋ Tambah Transaksi</button>
       </header>
 
-      <!-- DASHBOARD -->
       <section id="view-dashboard" class="view active">
         <div class="cards">
           <div class="card card-balance">
@@ -166,7 +146,6 @@
         </div>
       </section>
 
-      <!-- TRANSAKSI -->
       <section id="view-transaksi" class="view">
         <div class="panel">
           <div class="panel-header">
@@ -184,26 +163,22 @@
         </div>
       </section>
 
-      <!-- LAPORAN -->
       <section id="view-laporan" class="view">
         <div class="panel">
-          <div class="panel-header">
-            <h3>Ringkasan Laporan</h3>
-          </div>
+          <div class="panel-header"><h3>Ringkasan Laporan</h3></div>
           <div class="report-grid" id="reportGrid"></div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ================= MODAL ================= -->
+  <!-- MODAL -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
       <div class="modal-header">
         <h3>Tambah Transaksi</h3>
         <button class="icon-btn" id="btnCloseModal">✕</button>
       </div>
-
       <form id="transactionForm">
         <div class="form-group">
           <label>Jenis Transaksi</label>
@@ -213,12 +188,10 @@
           </div>
           <input type="hidden" id="type" value="pemasukan" />
         </div>
-
         <div class="form-group">
           <label for="description">Keterangan</label>
           <input type="text" id="description" class="input" placeholder="Contoh: Penjualan harian" required />
         </div>
-
         <div class="form-row">
           <div class="form-group">
             <label for="amount">Nominal (Rp)</label>
@@ -229,7 +202,6 @@
             <input type="date" id="date" class="input" required />
           </div>
         </div>
-
         <div class="form-group">
           <label for="category">Kategori</label>
           <select id="category" class="input">
@@ -242,7 +214,6 @@
             <option value="Lainnya">Lainnya</option>
           </select>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" id="btnCancel">Batal</button>
           <button type="submit" class="btn btn-primary">Simpan</button>
@@ -252,7 +223,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-
   <script src="app.js"></script>
 </body>
 </html>
