@@ -4,67 +4,187 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Transaku — Catatan Keuangan</title>
-
-  <!-- Hubungkan ke CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
-  <header>
-    <h1>Transaku</h1>
-    <p>Catatan keuangan pribadi</p>
-  </header>
+  <!-- ================= LOGIN ================= -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="login-logo">T</div>
+      <h1>Transaku</h1>
+      <p class="login-sub">Masuk untuk mengelola keuangan Anda</p>
 
-  <!-- ===== RINGKASAN SALDO ===== -->
-  <section>
-    <div>
-      <span>Saldo</span>
-      <h2 id="saldo">Rp 0</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="input" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="input" placeholder="••••••••" required />
+        </div>
+        <p id="loginError" class="login-error"></p>
+        <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+      </form>
+
+      <p class="login-hint">Demo: <b>admin</b> / <b>admin123</b></p>
     </div>
-    <div>
-      <span>Pemasukan</span>
-      <h2 id="pemasukan">Rp 0</h2>
+  </div>
+
+  <!-- ================= APP (setelah login) ================= -->
+  <div id="appPage" class="app hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">T</div>
+        <div>
+          <h1>Transaku</h1>
+          <span>Catatan Keuangan</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-view="transaksi">
+          <span class="nav-icon">🧾</span> Transaksi
+        </a>
+        <a href="#" class="nav-item" data-view="laporan">
+          <span class="nav-icon">📈</span> Laporan
+        </a>
+      </nav>
+
+      <button class="btn-logout" id="logoutBtn">⏻ Logout</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p class="subtitle" id="pageSubtitle">Ringkasan keuangan Anda</p>
+        </div>
+        <button class="btn btn-primary" id="btnAdd">＋ Tambah Transaksi</button>
+      </header>
+
+      <!-- VIEW: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="cards">
+          <div class="card card-balance">
+            <div class="card-label">Total Saldo</div>
+            <div class="card-value" id="totalBalance">Rp 0</div>
+            <div class="card-meta" id="balanceMeta">0 transaksi</div>
+          </div>
+          <div class="card card-income">
+            <div class="card-label">Pemasukan</div>
+            <div class="card-value" id="totalIncome">Rp 0</div>
+          </div>
+          <div class="card card-expense">
+            <div class="card-label">Pengeluaran</div>
+            <div class="card-value" id="totalExpense">Rp 0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Transaksi Terbaru</h3>
+            <a href="#" class="link" id="seeAll">Lihat semua →</a>
+          </div>
+          <div class="transaction-list" id="recentList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: TRANSAKSI -->
+      <section id="view-transaksi" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Semua Transaksi</h3>
+            <div class="filters">
+              <input type="search" id="searchInput" class="input" placeholder="Cari transaksi..." />
+              <select id="filterType" class="input">
+                <option value="all">Semua</option>
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+              </select>
+            </div>
+          </div>
+          <div class="transaction-list" id="fullList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: LAPORAN -->
+      <section id="view-laporan" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Ringkasan Laporan</h3>
+          </div>
+          <div class="report-grid" id="reportGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MODAL TAMBAH ================= -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Tambah Transaksi</h3>
+        <button class="icon-btn" id="btnCloseModal">✕</button>
+      </div>
+
+      <form id="transactionForm">
+        <div class="form-group">
+          <label>Jenis Transaksi</label>
+          <div class="type-toggle">
+            <button type="button" class="type-btn active" data-type="pemasukan">Pemasukan</button>
+            <button type="button" class="type-btn" data-type="pengeluaran">Pengeluaran</button>
+          </div>
+          <input type="hidden" id="type" value="pemasukan" />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Keterangan</label>
+          <input type="text" id="description" class="input" placeholder="Contoh: Gaji bulanan" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">Nominal (Rp)</label>
+            <input type="number" id="amount" class="input" placeholder="0" min="1" required />
+          </div>
+          <div class="form-group">
+            <label for="date">Tanggal</label>
+            <input type="date" id="date" class="input" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Kategori</label>
+          <select id="category" class="input">
+            <option value="Gaji">Gaji</option>
+            <option value="Makan">Makan</option>
+            <option value="Transportasi">Transportasi</option>
+            <option value="Belanja">Belanja</option>
+            <option value="Hiburan">Hiburan</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnCancel">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
     </div>
-    <div>
-      <span>Pengeluaran</span>
-      <h2 id="pengeluaran">Rp 0</h2>
-    </div>
-  </section>
+  </div>
 
-  <!-- ===== FORM TAMBAH TRANSAKSI ===== -->
-  <section>
-    <h3>Tambah Transaksi</h3>
-    <form id="formTransaksi">
+  <div class="toast" id="toast"></div>
 
-      <label for="nama">Nama Transaksi</label>
-      <input type="text" id="nama" placeholder="Contoh: Gaji bulanan" required />
-
-      <label for="nominal">Nominal (Rp)</label>
-      <input type="number" id="nominal" placeholder="Contoh: 150000" min="1" required />
-
-      <label for="jenis">Jenis</label>
-      <select id="jenis" required>
-        <option value="pemasukan">Pemasukan</option>
-        <option value="pengeluaran">Pengeluaran</option>
-      </select>
-
-      <label for="tanggal">Tanggal</label>
-      <input type="date" id="tanggal" required />
-
-      <button type="submit">+ Tambah</button>
-    </form>
-  </section>
-
-  <!-- ===== DAFTAR TRANSAKSI ===== -->
-  <section>
-    <h3>Riwayat Transaksi</h3>
-    <ul id="daftarTransaksi"></ul>
-    <p id="kosong">Belum ada transaksi.</p>
-  </section>
-
-  <!-- Hubungkan ke JavaScript -->
   <script src="app.js"></script>
-
 </body>
 </html>
